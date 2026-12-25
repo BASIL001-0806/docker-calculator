@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MULTI CALCULATOR</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg:#f5f7fa;
+    --card:#ffffff;
+    --accent:#2c3e50;
+    --accent2:#3498db;
+    --accent3:#e74c3c;
+    --text:#2c3e50;
+    --muted:#7f8c8d;
+  }
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+  }
+  .calculator-wrapper {
+    width: 100%;
+    max-width: 600px;
+  }
+  h1 {
+    text-align: center;
+    font-size: 1.8rem;
+    margin-bottom: 0.5rem;
+    color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+  .description {
+    text-align: center;
+    margin-bottom: 1rem;
+    color: var(--muted);
+    font-size: 0.85rem;
+  }
+  .calculator-tabs {
+    display: flex;
+    justify-content: space-around;
+    margin-bottom: 1rem;
+  }
+  .tab {
+    flex: 1;
+    padding: 0.5rem 0;
+    background: transparent;
+    border: 2px solid var(--accent);
+    color: var(--accent);
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-align: center;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+    transition: background 0.3s, color 0.3s, border-color 0.3s;
+  }
+  .tab.active, .tab:hover {
+    background: var(--accent);
+    color: #fff;
+  }
+  .calculator {
+    display: none;
+    background: var(--card);
+    padding: 1.5rem;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  }
+  .calculator.active {
+    display: block;
+  }
+  .form-group {
+    margin-bottom: 0.8rem;
+  }
+  .form-group label {
+    display: block;
+    margin-bottom: 0.3rem;
+    font-size: 0.8rem;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  .form-group input {
+    width: 100%;
+    padding: 0.6rem;
+    border: 1px solid var(--muted);
+    border-radius: 4px;
+    font-family: 'Inter', sans-serif;
+    font-size: 1rem;
+    outline: none;
+    transition: border-color 0.3s;
+  }
+  .form-group input:focus {
+    border-color: var(--accent2);
+  }
+  .btn {
+    width: 100%;
+    padding: 0.6rem;
+    background: var(--accent);
+    border: none;
+    border-radius: 4px;
+    color: #fff;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+    margin-top: 0.4rem;
+    transition: background 0.3s;
+  }
+  .btn:focus, .btn:hover {
+    background: var(--accent2);
+  }
+  .result {
+    margin-top: 1rem;
+    padding: 0.8rem;
+    background: var(--bg);
+    border-radius: 4px;
+    border: 1px solid var(--accent);
+    color: var(--accent);
+    font-size: 0.95rem;
+    min-height: 24px;
+  }
+  .result strong {
+    color: var(--accent2);
+  }
+</style>
+</head>
+<body>
+  <div class="calculator-wrapper">
+    <h1>MULTI CALCULATOR </h1>
+
+    <!-- Descriptions -->
+    <div class="description" id="bmi-desc">Body Mass Index (BMI) relates body weight to height and is used to assess underweight, normal weight, overweight, and obesity.</div>
+    <div class="description" id="calories-desc">Estimates daily calorie needs (TDEE) and macronutrient splits (protein, fat, carbs) based on age, gender, weight, height, and activity level.</div>
+    <div class="description" id="percentage-desc">Calculates what percent one number is of another – a fundamental concept in mathematics and finance.</div>
+    <div class="description" id="normal-desc">A basic arithmetic calculator for addition, subtraction, multiplication and division.</div>
+    <div class="description" id="scientific-desc">A scientific calculator with trigonometric functions (sin, cos, tan), inverse functions, square root, logarithms and exponentiation.</div>
+
+    <div class="calculator-tabs">
+      <button class="tab active" data-tab="bmi">BMI</button>
+      <button class="tab" data-tab="calories">Calories & Macros</button>
+      <button class="tab" data-tab="percentage">Percentage</button>
+      <button class="tab" data-tab="normal">Normal</button>
+      <button class="tab" data-tab="scientific">Scientific</button>
+    </div>
+
+    <!-- BMI Calculator -->
+    <div class="calculator active" id="bmi">
+      <div class="form-group">
+        <label for="bmi-weight">Weight (kg)</label>
+        <input type="number" id="bmi-weight" placeholder="e.g. 70" required>
+      </div>
+      <div class="form-group">
+        <label for="bmi-height">Height (cm)</label>
+        <input type="number" id="bmi-height" placeholder="e.g. 175" required>
+      </div>
+      <button class="btn" onclick="calculateBMI()">Calculate</button>
+      <div class="result" id="bmi-result"></div>
+    </div>
+
+    <!-- Calories & Macros Calculator -->
+    <div class="calculator" id="calories">
+      <div class="form-group">
+        <label for="age">Age</label>
+        <input type="number" id="age" placeholder="e.g. 30" required>
+      </div>
+      <div class="form-group">
+        <label for="gender">Gender</label>
+        <select id="gender" required>
+          <option value="male">Male</option>
+          <option value="female">Female</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="weight2">Weight (kg)</label>
+        <input type="number" id="weight2" placeholder="e.g. 70" required>
+      </div>
+      <div class="form-group">
+        <label for="height2">Height (cm)</label>
+        <input type="number" id="height2" placeholder="e.g. 175" required>
+      </div>
+      <div class="form-group">
+        <label for="activity">Activity Level</label>
+        <select id="activity" required>
+          <option value="1.2">Sedentary</option>
+          <option value="1.375">Lightly active</option>
+          <option value="1.55">Moderately active</option>
+          <option value="1.725">Very active</option>
+          <option value="1.9">Extra active</option>
+        </select>
+      </div>
+      <button class="btn" onclick="calculateCalories()">Calculate TDEE</button>
+      <div class="result" id="calories-result"></div>
+    </div>
+
+    <!-- Percentage Calculator -->
+    <div class="calculator" id="percentage">
+      <div class="form-group">
+        <label for="part">Part</label>
+        <input type="number" id="part" placeholder="e.g. 25" required>
+      </div>
+      <div class="form-group">
+        <label for="whole">Whole</label>
+        <input type="number" id="whole" placeholder="e.g. 200" required>
+      </div>
+      <button class="btn" onclick="calculatePercentage()">Calculate</button>
+      <div class="result" id="percentage-result"></div>
+    </div>
+
+    <!-- Normal Calculator -->
+    <div class="calculator" id="normal">
+      <div class="form-group">
+        <label for="num1">Number 1</label>
+        <input type="number" id="num1" placeholder="e.g. 10" required>
+      </div>
+      <div class="form-group">
+        <label for="num2">Number 2</label>
+        <input type="number" id="num2" placeholder="e.g. 5" required>
+      </div>
+      <div style="display:grid; grid-template-columns:repeat(4,1fr); gap:0.4rem;">
+        <button class="btn" onclick="operate('add')">+</button>
+        <button class="btn" onclick="operate('sub')">-</button>
+        <button class="btn" onclick="operate('mul')">×</button>
+        <button class="btn" onclick="operate('div')">÷</button>
+      </div>
+      <div class="result" id="normal-result"></div>
+    </div>
+
+    <!-- Scientific Calculator -->
+    <div class="calculator" id="scientific">
+      <div class="form-group">
+        <label for="sc-value">Value</label>
+        <input type="number" id="sc-value" placeholder="e.g. 45" required>
+      </div>
+      <div style="display:grid; grid-template-columns:repeat(5,1fr); gap:0.4rem;">
+        <button class="btn" onclick="scFunc('sin')">sin</button>
+        <button class="btn" onclick="scFunc('cos')">cos</button>
+        <button class="btn" onclick="scFunc('tan')">tan</button>
+        <button class="btn" onclick="scFunc('asin')">asin</button>
+        <button class="btn" onclick="scFunc('acos')">acos</button>
+        <button class="btn" onclick="scFunc('atan')">atan</button>
+        <button class="btn" onclick="scFunc('sqrt')">√</button>
+        <button class="btn" onclick="scFunc('log')">log</button>
+        <button class="btn" onclick="scFunc('exp')">e^x</button>
+        <button class="btn" onclick="scFunc('pow')">x^y</button>
+      </div>
+      <div class="result" id="scientific-result"></div>
+    </div>
+  </div>
+
+  <script>
+    // Tab switching logic
+    const tabs = document.querySelectorAll('.calculator-tabs .tab');
+    const calculators = document.querySelectorAll('.calculator');
+
+    tabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        // remove active from all tabs and calculators
+        tabs.forEach(t => t.classList.remove('active'));
+        calculators.forEach(c => c.classList.remove('active'));
+
+        // add active to clicked tab
+        tab.classList.add('active');
+
+        // show corresponding calculator
+        const target = tab.dataset.tab;
+        document.getElementById(target).classList.add('active');
+
+        // update description visibility (optional)
+        const descIds = {
+          bmi: 'bmi-desc',
+          calories: 'calories-desc',
+          percentage: 'percentage-desc',
+          normal: 'normal-desc',
+          scientific: 'scientific-desc'
+        };
+        Object.keys(descIds).forEach(key => {
+          const el = document.getElementById(descIds[key]);
+          if (key === target) {
+            el.style.display = 'block';
+          } else {
+            el.style.display = 'none';
+          }
+        });
+      });
+    });
+
+    // ------- BMI -------
+    function calculateBMI() {
+      const weight = parseFloat(document.getElementById('bmi-weight').value);
+      const height = parseFloat(document.getElementById('bmi-height').value);
+      if (isNaN(weight) || isNaN(height) || height <= 0) {
+        showResult('bmi-result', 'Please enter valid weight and height.', 'error');
+        return;
+      }
+      const bmi = (weight / ((height / 100) ** 2)).toFixed(1);
+      let category = '';
+      if (bmi < 18.5) category = 'Underweight';
+      else if (bmi < 24.9) category = 'Normal weight';
+      else if (bmi < 29.9) category = 'Overweight';
+      else category = 'Obesity';
+      showResult('bmi-result', `BMI: ${bmi} (${category})`, 'success');
+    }
+
+    // ------- Calories & Macros -------
+    function calculateCalories() {
+      const age = parseInt(document.getElementById('age').value);
+      const gender = document.getElementById('gender').value;
+      const weight = parseFloat(document.getElementById('weight2').value);
+      const height = parseFloat(document.getElementById('height2').value);
+      const activity = parseFloat(document.getElementById('activity').value);
+
+      if (isNaN(age) || isNaN(weight) || isNaN(height) || isNaN(activity)) {
+        showResult('calories-result', 'Please fill in all fields.', 'error');
+        return;
+      }
+      let bmr;
+      if (gender === 'male') {
+        bmr = 10 * weight + 6.25 * height - 5 * age + 5;
+      } else {
+        bmr = 10 * weight + 6.25 * height - 5 * age - 161;
+      }
+      const tdee = (bmr * activity).toFixed(0);
+
+      const proteinPct = 0.30;
+      const fatPct = 0.25;
+      const carbPct = 0.45;
+
+      const proteinCal = tdee * proteinPct;
+      const fatCal = tdee * fatPct;
+      const carbCal = tdee * carbPct;
+
+      const proteinGrams = (proteinCal / 4).toFixed(1);
+      const fatGrams = (fatCal / 9).toFixed(1);
+      const carbGrams = (carbCal / 4).toFixed(1);
+
+      const fiberGrams = (tdee / 1000 * 14).toFixed(1);
+
+      const output = `
+        <strong>Total Daily Energy Expenditure (TDEE):</strong> ${tdee} kcal/day<br>
+        <strong>Estimated calories:</strong> ${tdee} kcal<br>
+        <strong>Macros:</strong><br>
+        • Protein: ${proteinGrams} g (${proteinCal} kcal)<br>
+        • Fat: ${fatGrams} g (${fatCal} kcal)<br>
+        • Carbs: ${carbGrams} g (${carbCal} kcal)<br>
+        • Fiber: ${fiberGrams} g per day
+      `;
+      showResult('calories-result', output, 'success');
+    }
+
+    // ------- Percentage -------
+    function calculatePercentage() {
+      const part = parseFloat(document.getElementById('part').value);
+      const whole = parseFloat(document.getElementById('whole').value);
+
+      if (isNaN(part) || isNaN(whole) || whole === 0) {
+        showResult('percentage-result', 'Please enter valid numbers (whole cannot be 0).', 'error');
+        return;
+      }
+      const percent = ((part / whole) * 100).toFixed(1);
+      showResult('percentage-result', `${part} is ${percent}% of ${whole}`, 'success');
+    }
+
+    // ------- Normal Calculator -------
+    function operate(op) {
+      const num1 = parseFloat(document.getElementById('num1').value);
+      const num2 = parseFloat(document.getElementById('num2').value);
+      if (isNaN(num1) || isNaN(num2)) {
+        showResult('normal-result', 'Please enter valid numbers.', 'error');
+        return;
+      }
+      let result;
+      switch (op) {
+        case 'add': result = num1 + num2; break;
+        case 'sub': result = num1 - num2; break;
+        case 'mul': result = num1 * num2; break;
+        case 'div':
+          if (num2 === 0) {
+            showResult('normal-result', 'Cannot divide by zero.', 'error');
+            return;
+          }
+          result = (num1 / num2).toFixed(2);
+          break;
+        default: result = '?';
+      }
+      showResult('normal-result', `${num1} ${op} ${num2} = ${result}`, 'success');
+    }
+
+    // ------- Scientific Calculator -------
+    function scFunc(func) {
+      const val = parseFloat(document.getElementById('sc-value').value);
+      if (isNaN(val)) {
+        showResult('scientific-result', 'Please enter a valid number.', 'error');
+        return;
+      }
+      let result;
+      const rad = (val * Math.PI) / 180; // assume degrees
+      switch (func) {
+        case 'sin': result = Math.sin(rad).toFixed(4); break;
+        case 'cos': result = Math.cos(rad).toFixed(4); break;
+        case 'tan': result = Math.tan(rad).toFixed(4); break;
+        case 'asin': result = Math.asin(val).toFixed(4); break;
+        case 'acos': result = Math.acos(val).toFixed(4); break;
+        case 'atan': result = Math.atan(val).toFixed(4); break;
+        case 'sqrt': result = Math.sqrt(val).toFixed(4); break;
+        case 'log': result = Math.log(val).toFixed(4); break; // natural log
+        case 'exp': result = Math.exp(val).toFixed(4); break;
+        case 'pow': {
+          const second = parseFloat(prompt('Enter exponent:'));
+          if (isNaN(second)) { showResult('scientific-result', 'Invalid exponent.', 'error'); return; }
+          result = Math.pow(val, second).toFixed(4);
+          break;
+        }
+        default: result = '?';
+      }
+      showResult('scientific-result', `${func}(${val}) = ${result}`, 'success');
+    }
+
+    // common result display
+    function showResult(id, text, type) {
+      const el = document.getElementById(id);
+      el.innerHTML = text;
+      el.style.borderColor = type === 'success' ? 'var(--accent2)' : 'var(--accent)';
+      el.style.color = type === 'success' ? 'var(--accent2)' : 'var(--accent)';
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,7 @@
+services:
+  calculator:
+    image: my-calculator:v1
+    container_name: calculator-compose
+    ports:
+      - "8081:80"
+    restart: unless-stopped
