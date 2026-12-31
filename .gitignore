@@ -1,0 +1,4 @@
+# AWS and SSH credentials
+github-actions-deploy
+github-actions-deploy.pub
+*_accessKeys.csv

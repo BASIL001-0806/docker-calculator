@@ -1,2 +1,6 @@
 .git
 .gitignore
+# Deployment credentials
+github-actions-deploy
+github-actions-deploy.pub
+*_accessKeys.csv
